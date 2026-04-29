@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hymns | CAC LIFEGATE CENTER</title>
+
+<style>
+
+/* GLOBAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+line-height:1.8;
+color:#333;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+header{
+background:#0b3d91;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:90%;
+margin:auto;
+padding:15px 0;
+}
+
+nav h1{
+font-size:22px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ffcc00;
+}
+
+/* HERO */
+.hero{
+background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1472145246862-b24cf25c4a36") center/cover no-repeat;
+height:40vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h2{
+font-size:36px;
+}
+
+/* SECTION */
+section{
+padding:60px 10%;
+background:white;
+margin-bottom:10px;
+}
+
+section h2{
+text-align:center;
+margin-bottom:30px;
+color:#0b3d91;
+}
+
+/* SEARCH */
+.search-box{
+text-align:center;
+margin-bottom:40px;
+}
+
+.search-box input{
+padding:12px;
+width:60%;
+max-width:400px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* HYMN LIST */
+.hymn{
+background:#f9f9f9;
+padding:25px;
+border-radius:8px;
+margin-bottom:25px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.hymn h3{
+color:#0b3d91;
+margin-bottom:15px;
+}
+
+.hymn p{
+white-space:pre-line;
+}
+
+/* FOOTER */
+footer{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:20px;
+}
+
+@media(max-width:768px){
+nav ul{
+flex-direction:column;
+}
+.hero h2{
+font-size:26px;
+}
+.search-box input{
+width:90%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav>
+<h1>CAC LIFEGATE CENTER</h1>
+<ul>
+<li><a href="Index.html">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Sermon.html">Sermons</a></li>
+<li><a href="Events.html">Events</a></li>
+<li><a href="Hymns.html" class="active">Hymns</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<h2>Church Hymns</h2>
+</div>
+
+<section>
+
+<h2>Hymn Collection</h2>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search hymn by title..." onkeyup="searchHymns()">
+</div>
+
+<!-- HYMN 1 -->
+<div class="hymn">
+<h3>Great Is Thy Faithfulness</h3>
+<p>
+Great is Thy faithfulness, O God my Father,
+There is no shadow of turning with Thee;
+Thou changest not, Thy compassions, they fail not
+As Thou hast been Thou forever wilt be.
+</p>
+</div>
+
+<!-- HYMN 2 -->
+<div class="hymn">
+<h3>Amazing Grace</h3>
+<p>
+Amazing grace! How sweet the sound,
+That saved a wretch like me!
+I once was lost, but now am found;
+Was blind, but now I see.
+</p>
+</div>
+
+<!-- HYMN 3 -->
+<div class="hymn">
+<h3>How Great Thou Art</h3>
+<p>
+O Lord my God, when I in awesome wonder,
+Consider all the worlds Thy Hands have made;
+I see the stars, I hear the rolling thunder,
+Thy power throughout the universe displayed.

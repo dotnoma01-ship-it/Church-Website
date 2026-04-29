@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Events | CAC LIFEGATE CENTER</title>
+
+<script>
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+window.location.href = "login.html";
+}
+</script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+display:flex;
+min-height:100vh;
+background:#f4f4f4;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:230px;
+background:#0b3d91;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+margin:20px 0;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.sidebar ul li a:hover{
+color:#ffcc00;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:30px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logout{
+background:#ffcc00;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add-btn{
+background:#0b3d91;
+color:white;
+}
+
+.delete-btn{
+background:red;
+color:white;
+margin-top:10px;
+}
+
+.event-item{
+background:#fafafa;
+padding:20px;
+margin-top:20px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.event-item img{
+width:200px;
+margin-top:10px;
+border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>CAC Admin</h2>
+<ul>
+<li><a href="Admin dashboard.html">Dashboard</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h1>Manage Events</h1>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h3>Add New Event</h3>
+
+<input type="text" id="eventTitle" placeholder="Event Title">
+<input type="date" id="eventDate">
+<textarea id="eventDescription" placeholder="Event Description"></textarea>
+
+<label><strong>Upload Event Flyer:</strong></label>
+<input type="file" id="eventFlyer" accept="image/*">
+
+<button class="add-btn" onclick="window.location.href='Events.html'">Add Event</button>
+</div>
+
+<div class="card">
+<h3>Event List</h3>
+<div id="eventList"></div>
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+localStorage.removeItem("adminLoggedIn");
+window.location.href="Admin login.html";
+}
+
+function addEvent(){
+let title = document.getElementById("eventTitle").value;
+let date = document.getElementById("eventDate").value;
+let description = document.getElementById("eventDescription").value;
+let flyerInput = document.getElementById("eventFlyer");
+
+if(title === "" || date === ""){
+alert("Title and Date are required!");
+return;
+}
+
+let reader = new FileReader();
+
+reader.onload = function(){
+let flyerData = reader.result;
+
+let events = JSON.parse(localStorage.getItem("churchEvents")) || [];
+
+events.push({
+title: title,
+date: date,
+description: description,
+flyer: flyerData
+});
+
+localStorage.setItem("churchEvents", JSON.stringify(events));
+
+clearForm();
+displayEvents();
+};
+
+if(flyerInput.files[0]){
+reader.readAsDataURL(flyerInput.files[0]);
+}else{
+let events = JSON.parse(localStorage.getItem("churchEvents")) || [];
+events.push({title,date,description,flyer:null});
+localStorage.setItem("churchEvents", JSON.stringify(events));
+clearForm();
+displayEvents();
+}
+}
+
+function displayEvents(){
+let events = JSON.parse(localStorage.getItem("churchEvents")) || [];
+let eventList = document.getElementById("eventList");
+
+eventList.innerHTML="";
+
+events.forEach((event,index)=>{
+eventList.innerHTML += `
+<div class="event-item">
+<h4>${event.title}</h4>
+<p><strong>Date:</strong> ${event.date}</p>
+<p>${event.description}</p>
+${event.flyer ? `<img src="${event.flyer}" alt="Event Flyer">` : ""}
+<br>
+<button class="delete-btn" onclick="deleteEvent(${index})">Delete</button>
+</div>
+`;
+});
+}
+
+function deleteEvent(index){
+let events = JSON.parse(localStorage.getItem("churchEvents")) || [];
+events.splice(index,1);
+localStorage.setItem("churchEvents", JSON.stringify(events));
+displayEvents();
+}
+
+function clearForm(){
+document.getElementById("eventTitle").value="";
+document.getElementById("eventDate").value="";
+document.getElementById("eventDescription").value="";
+document.getElementById("eventFlyer").value="";
+}
+
+displayEvents();
+
+</script>
+
+</body>
+</html>

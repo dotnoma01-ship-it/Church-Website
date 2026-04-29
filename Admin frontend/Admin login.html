@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Access | CAC LIFEGATE CENTER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#0b3d91,#021f4d);
+font-family:Arial, Helvetica, sans-serif;
+background-image: url(https://i.pinimg.com/736x/3d/d1/44/3dd1447c01eda3761a693816cb2a62cb.jpg);
+background-size: cover;
+background-position: center; 
+}
+
+.container{
+background:rgba(0, 0, 0, 0.241);
+padding:40px;
+width:350px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0, 0, 0, 0);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#000000;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#f5c503;
+color:rgb(255, 255, 255);
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#baa204;
+}
+
+.toggle{
+text-align:center;
+margin-top:15px;
+cursor:pointer;
+color:#0b3d91;
+font-size:14px;
+}
+
+.error{
+color:red;
+text-align:center;
+margin-top:10px;
+}
+
+.success{
+color:green;
+text-align:center;
+margin-top:10px;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2 id="formTitle">Admin Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<div id="confirmPasswordDiv" class="hidden">
+<input type="password" id="confirmPassword" placeholder="Confirm Password">
+</div>
+
+<button onclick="handleAction()" id="actionBtn">Login</button>
+
+<p class="error" id="error"></p>
+<p class="success" id="success"></p>
+
+<div class="toggle" onclick="toggleForm()" id="toggleText">
+Don't have an account? Create one
+</div>
+
+</div>
+
+<script>
+
+let isLogin = true;
+
+function toggleForm(){
+isLogin = !isLogin;
+
+document.getElementById("error").innerText="Invalid login details!";
+document.getElementById("success").innerText="Login success!";
+
+if(isLogin){
+document.getElementById("formTitle").innerText="Admin Login";
+document.getElementById("actionBtn").innerText="Login";
+document.getElementById("confirmPasswordDiv").style.display="none";
+document.getElementById("toggleText").innerText="Don't have an account? Create one";
+}else{
+document.getElementById("formTitle").innerText="Create Admin Account";
+document.getElementById("actionBtn").innerText="Create Account";
+document.getElementById("confirmPasswordDiv").style.display="block";
+document.getElementById("toggleText").innerText="Already have an account? Login";
+}
+}
+
+function handleAction(){
+if(isLogin){
+login();
+}else{
+register();
+}
+}
+
+function register(){
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+let confirmPassword = document.getElementById("confirmPassword").value;
+
+if(username === "" || password === ""){
+document.getElementById("error").innerText="All fields are required!";
+return;
+}
+
+if(password !== confirmPassword){
+document.getElementById("error").innerText="Passwords do not match!";
+return;
+}
+
+let adminData = {
+username: username,
+password: password
+};
+
+localStorage.setItem("adminAccount", JSON.stringify(adminData));
+
+document.getElementById("success").innerText="Account created successfully! You can now login.";
+document.getElementById("error").innerText="Try Again";
+toggleForm();
+}
+
+function login(){
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+
+let storedData = localStorage.getItem("adminAccount");
+
+if(!storedData){
+document.getElementById("error").innerText="No admin account found. Please create one.";
+return;
+}
+
+let adminData = JSON.parse(storedData);
+
+if(username === adminData.username && password === adminData.password){
+localStorage.setItem("adminLoggedIn","true");
+window.location.href="Admin dashboard.html";
+}else{
+document.getElementById("error").innerText="Invalid login details!";
+}
+}
+
+</script>
+
+</body>
+</html>

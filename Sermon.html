@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sermons | CAC LIFEGATE CENTRE</title>
+
+<style>
+
+/* GLOBAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+line-height:1.6;
+color:#333;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+header{
+background:#0b3d91;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:90%;
+margin:auto;
+padding:15px 0;
+}
+
+nav h1{
+font-size:22px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ffcc00;
+}
+
+/* HERO */
+.hero{
+background:url("https://images.unsplash.com/photo-1472145246862-b24cf25c4a36") center/cover no-repeat;
+height:45vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h2{
+font-size:40px;
+background:rgba(0,0,0,0.6);
+padding:20px 40px;
+border-radius:8px;
+}
+
+/* SECTION */
+section{
+padding:70px 10%;
+background:white;
+margin-bottom:10px;
+}
+
+section h2{
+text-align:center;
+margin-bottom:40px;
+color:#0b3d91;
+}
+
+/* FEATURED SERMON */
+.featured{
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+.featured iframe{
+width:100%;
+height:450px;
+border-radius:8px;
+}
+
+.featured p{
+margin-top:15px;
+}
+
+/* SERMON GRID */
+.sermon-grid{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+}
+
+.sermon-card{
+background:#f9f9f9;
+padding:15px;
+width:300px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.sermon-card iframe{
+width:100%;
+height:200px;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:20px;
+}
+
+@media(max-width:768px){
+nav ul{
+flex-direction:column;
+}
+.hero h2{
+font-size:28px;
+}
+.featured iframe{
+height:250px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav>
+<h1>CAC LIFEGATE CENTRE</h1>
+<ul>
+<li><a href="Index.html">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Sermon.html" class="active">Sermons</a></li>
+<li><a href="Hymns.html">Hymns</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">---
+<h2>Watch Our Sermons</h2>
+</div>
+
+<!-- FEATURED SERMON -->
+<section>
+<h2>Latest Sermon</h2>
+
+<div class="featured">
+<1iframe src="https://www.youtube.com/@lifegateiccflorida/live" 
+title="Latest Sermon - Walking in Faith"
+frameborder="0" 
+allowfullscreen></iframe>
+
+<p>
+<strong>Title:</strong> Walking in Faith<br>
+<strong>Preacher:</strong> Pastor T.A Fashina<br>
+<strong>Date:</strong> March 1, 2026
+</p>
+</div>
+
+</section>
+
+<!-- PREVIOUS SERMONS -->
+<section>
+<h2>Previous Sermons</h2>
+
+<div class="sermon-grid">
+
+<div class="sermon-card">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+title="Faith Over Fear Sermon"
+frameborder="0" 
+allowfullscreen></iframe>
+<p><strong>Faith Over Fear</strong></p>
+<p>February 22, 2026</p>
+</div>
+
+<div class="sermon-card">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+title="The Power of Prayer Sermon"
+frameborder="0" 
+allowfullscreen></iframe>
+<p><strong>The Power of Prayer</strong></p>
+<p>February 15, 2026</p>
+</div>
+
+<div class="sermon-card">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+title="Living in Grace Sermon"
+frameborder="0" 
+allowfullscreen></iframe>
+<p><strong>Living in Grace</strong></p>
+<p>February 8, 2026</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 CAC LIFEGATE CENTRE </p>
+</footer>
+
+</body>
+</html>

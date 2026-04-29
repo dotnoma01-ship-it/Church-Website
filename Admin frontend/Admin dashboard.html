@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | CAC LIFEGATE CENTER</title>
+
+<script>
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+window.location.href = "Admin login.html";
+}
+</script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+display:flex;
+min-height:100vh;
+background:#f4f4f4;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#0b3d91;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+margin:20px 0;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.sidebar ul li a:hover{
+color:#ffcc00;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:30px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logout{
+background:#ffcc00;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.logout:hover{
+background:#e6b800;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card h3{
+color:#0b3d91;
+margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>CAC Admin</h2>
+<ul>
+<li><a href="Admin dashboard.html">Dashboard</a></li>
+<li><a href="Manage event.html">Manage Events</a></li>
+<li><a href="Upload sermon.html">Upload Sermons</a></li>
+<li><a href="Manage hymns.html">Manage Hymns</a></li>
+<li><a href="Financial records.html">Financial Records</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h1>Admin Dashboard</h1>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>Total Members</h3>
+<p>245</p>
+</div>
+
+<div class="card">
+<h3>Upcoming Events</h3>
+<p>4</p>
+</div>
+
+<div class="card">
+<h3>Uploaded Sermons</h3>
+<p>32</p>
+</div>
+
+<div class="card">
+<h3>Departments</h3>
+<p>8</p>
+</div>
+</div>
+
+</div>
+
+<script>
+function logout(){
+localStorage.removeItem("adminLoggedIn");
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

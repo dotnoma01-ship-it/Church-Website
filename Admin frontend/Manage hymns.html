@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Hymns | CAC Lifegate Centre</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+display:flex;
+background:#f4f6f9;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:230px;
+background:#063497;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+margin:15px 0;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:30px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+/* FORM */
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add-btn{
+background:#163dcc;
+color:white;
+}
+
+.delete-btn{
+background:red;
+color:white;
+margin-top:10px;
+}
+
+/* HYMN LIST */
+
+.hymn-item{
+background:#fafafa;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+box-shadow:0 2px 8px rgba(0,0,0,0.05);
+white-space:pre-line;
+}
+
+.hymn-item h3{
+color:#1b5e20;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>CAC Admin</h2>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="manage-events.html">Manage Events</a></li>
+<li><a href="manage-sermons.html">Manage Sermons</a></li>
+<li><a href="manage-hymns.html" class="active">Manage Hymns</a></li>
+</ul>
+</div>
+
+<div class="main">
+
+<h1>Manage Hymns</h1>
+
+<div class="card">
+<h3>Add New Hymn</h3>
+
+<input type="text" id="hymnTitle" placeholder="Hymn Title">
+
+<textarea id="hymnLyrics" rows="6" placeholder="Enter Hymn Lyrics..."></textarea>
+
+<button class="add-btn" onclick="addHymn()">Add Hymn</button>
+</div>
+
+<div class="card">
+<h3>Hymn List</h3>
+
+<div id="hymnList"></div>
+</div>
+
+</div>
+
+<script>
+
+// ADD HYMN
+function addHymn(){
+
+let title = document.getElementById("hymnTitle").value
+let lyrics = document.getElementById("hymnLyrics").value
+
+if(title === "" || lyrics === ""){
+alert("Please fill all fields")
+return
+}
+
+let hymns = JSON.parse(localStorage.getItem("churchHymns")) || []
+
+hymns.push({title, lyrics})
+
+localStorage.setItem("churchHymns", JSON.stringify(hymns))
+
+clearForm()
+displayHymns()
+
+}
+
+// DISPLAY HYMNS
+function displayHymns(){
+
+let hymns = JSON.parse(localStorage.getItem("churchHymns")) || []
+
+let container = document.getElementById("hymnList")
+
+container.innerHTML = ""
+
+hymns.forEach((hymn,index)=>{
+
+container.innerHTML += `
+<div class="hymn-item">
+<h3>${hymn.title}</h3>
+<p>${hymn.lyrics}</p>
+<button class="delete-btn" onclick="deleteHymn(${index})">Delete</button>
+</div>
+`
+
+})
+
+}
+
+// DELETE HYMN
+function deleteHymn(index){
+
+let hymns = JSON.parse(localStorage.getItem("churchHymns")) || []
+
+hymns.splice(index,1)
+
+localStorage.setItem("churchHymns", JSON.stringify(hymns))
+
+displayHymns()
+
+}
+
+// CLEAR FORM
+function clearForm(){
+document.getElementById("hymnTitle").value=""
+document.getElementById("hymnLyrics").value=""
+}
+
+// LOAD ON START
+displayHymns()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAC LIFEGATE CENTRE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+line-height:1.6;
+}
+
+/* NAVBAR */
+
+header{
+background:#0b3d91;
+color:white;
+padding:15px 0;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:90%;
+margin:auto;
+}
+
+nav h1{
+font-size:24px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:20px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* SLIDER */
+
+.slider{
+position:relative;
+height:85vh;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 1s ease-in-out;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.slide.active{
+opacity:1;
+}
+
+/* Hero Text */
+
+.hero-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+color:white;
+text-align:center;
+z-index:10;
+border-radius: 10px;
+max-width: 600px;
+background:rgba(0, 0, 0, 0.5);
+padding: 40px;
+}
+
+.hero-text h2{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero-text p{
+font-size:20px;
+}
+
+.hero-text button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+background:#ffcc00;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* SECTION */
+
+section{
+padding:60px 10%;
+background:white;
+margin-bottom:10px;
+}
+
+section h2{
+text-align:center;
+margin-bottom:30px;
+color:#0b3d91;
+}
+
+/* SERVICES */
+
+.services{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+}
+
+.service-box{
+background:#f9f9f9;
+padding:20px;
+margin:10px;
+width:250px;
+text-align:center;
+border-radius:5px;
+}
+
+/* EVENTS */
+
+.events{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.event{
+background:#f9f9f9;
+padding:20px;
+margin:10px;
+width:250px;
+border-radius:5px;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.about-text{
+max-width:800px;
+margin:auto;
+text-align:center;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav>
+<h1>CAC LIFEGATE CENTRE</h1>
+<ul>
+<li><a href="Index.html" class="active">Home</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Sermon.html">Sermons</a></li>
+<li><a href="Events.html">Events</a></li>
+<li><a href="Hymns.html">Hymns</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+
+<div class="slide active">
+<img alt="A peaceful church interior with warm lighting" src="https://images.unsplash.com/photo-1507692049790-de58290a4334">
+</div>
+
+<div class="slide">
+<img alt="A congregation gathered in prayer" src="https://i.pinimg.com/736x/b5/a9/43/b5a9430392294777a51f458e988ec839.jpg">
+</div>
+
+<div class="slide">
+<img alt="An inspiring moment of worship and faith" src="https://i.pinimg.com/736x/19/3f/e0/193fe0d0471ef61b931443398a56da1d.jpg">
+</div>
+
+<div class="hero-text">
+<h2>Welcome CAC LIFEGATE CENTRE</h2>
+<p>A place of worship, faith, and love</p>
+<button onclick="window.location.href='live.html'">Join Us This Sunday (Live)</button>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2>About Our Church</h2>
+<p class="about-text">
+We are a Christ-centered church committed to spreading the gospel and
+building a strong community of believers in Lagos and beyond.
+</p>
+</section>
+
+<!-- SERVICES -->
+<section>
+<h2>Service Times</h2>
+<div class="services">
+<div class="service-box">
+<h3>Sunday Service</h3>
+<p>9:00 AM - 11:30 AM</p>
+</div>
+<div class="service-box">
+<h3>Bible Study</h3>
+<p>Tuesday 6:00 PM</p>
+</div>
+<div class="service-box">
+<h3>Prayer Connect</h3>
+<p>Friday 6:00 PM</p>
+</div>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section>
+<h2>Upcoming Events</h2>
+<div class="events">
+<div class="event">
+<h3>Good Friday</h3>
+<p>April 10, 2026</p>
+</div>
+<div class="event">
+<h3>Easter Sunday</h3>
+<p>April 12, 2026</p>
+</div>
+<div class="event">
+<h3>Easter Retreat</h3>
+<p>April 13, 2026</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2>Contact Us</h2>
+<p>Babalola Akinola str, Ologede Estate New Garage Ibadan.</p>
+<p>Oyo, Nigeria</p>
+<p>Phone: +234 800 000 0000</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 CAC LIFEGATE CENTRE</p>
+</footer>
+
+<!-- JAVASCRIPT SLIDER -->
+<script>
+
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function changeSlide(){
+slides[current].classList.remove("active");
+current = (current + 1) % slides.length;
+slides[current].classList.add("active");
+}
+
+setInterval(changeSlide, 5000);
+
+</script>
+
+</body>
+</html>

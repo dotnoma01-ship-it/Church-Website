@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us CAC LIFEGATE CENTRE</title>
+
+<style>
+
+/* GLOBAL */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+line-height:1.6;
+color:#333;
+}
+
+a{
+text-decoration:none;
+}
+
+/* NAVBAR */
+header{
+background:#0b3d91;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:90%;
+margin:auto;
+padding:15px 0;
+}
+
+nav h1{
+font-size:22px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ffcc00;
+}
+
+/* HERO */
+.hero{
+background:url("https://images.unsplash.com/photo-1490730141103-6cac27aaab94") center/cover no-repeat;
+height:50vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h2{
+font-size:40px;
+background:rgba(0,0,0,0.6);
+padding:20px 40px;
+border-radius:8px;
+}
+
+/* SECTIONS */
+section{
+padding:70px 10%;
+background:white;
+margin-bottom:10px;
+}
+
+section h2{
+text-align:center;
+margin-bottom:30px;
+color:#0b3d91;
+}
+
+/* CONTENT */
+.content{
+max-width:900px;
+margin:auto;
+font-size:18px;
+text-align:center;
+}
+
+/* LEADERSHIP */
+.leadership{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+margin-top:40px;
+}
+
+.leader-card{
+background:#f9f9f9;
+padding:25px;
+width:250px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.leader-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:6px;
+margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:20px;
+}
+
+@media(max-width:768px){
+nav ul{
+flex-direction:column;
+}
+.hero h2{
+font-size:28px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav>
+<h1>CAC LIFEGATE CENTRE</h1>
+<ul>
+<li><a href="Index.html">Home</a></li>
+<li><a href="About.html" class="active">About</a></li>
+<li><a href="Sermon.html">Sermons</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<h2>About CAC LIFEGATE CENTRE</h2>
+</div>
+
+<!-- OUR STORY -->
+<section>
+<h2>Our Story</h2>
+<div class="content">
+<p>
+CAC LIFEGATE CENTRE was founded with a vision to create a Christ-centered
+community where lives are transformed through the Word of God. From humble
+beginnings, we have grown into a vibrant church family passionate about worship,
+discipleship, and outreach.
+</p>
+</div>
+</section>
+
+<!-- MISSION & VISION -->
+<section>
+<h2>Our Mission & Vision</h2>
+<div class="content">
+<p><strong>Our Mission:</strong> To spread the Gospel of Jesus Christ, build strong believers, and impact our community with love and service.</p>
+<br>
+<p><strong>Our Vision:</strong> To be a church that raises leaders, transforms families, and influences nations for Christ.</p>
+</div>
+</section>
+
+<!-- LEADERSHIP -->
+<section>
+<h2>Our Leadership</h2>
+
+<div class="leadership">
+
+<div class="leader-card">
+<img src=" " alt="Pastor T.A Fashina">
+<h3>Pastor T.A Fashina</h3>
+<p>Senior Pastor</p>
+</div>
+
+<div class="leader-card">
+<img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c" alt="Pastor Amos">
+<h3>Pastor Amos</h3>
+<p>Associate Pastor</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 CAC LIFEGATE CENTRE 
+</p>
+</footer>
+
+</body>
+</html>
